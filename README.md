@@ -39,7 +39,7 @@ Node.js 18+
 
 PostgreSQL
 
-## 1. Database Setup
+## 1A. Database Setup
 
 Ensure PostgreSQL is running and you have a database/user ready.
 
@@ -47,7 +47,7 @@ Default settings used: User: postgres, Password: admin123.
 
 (You can change these in backend/config/settings.py)
 
-## 2. Backend Setup
+## 2B. Backend Setup
 
 Open a terminal in the root folder:
 
@@ -73,7 +73,7 @@ python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
 
 
-## 3. Frontend Setup
+## 3C. Frontend Setup
 
 Open a new terminal:
 
@@ -87,7 +87,7 @@ npm install
 npm run dev
 
 
-## 4. How to Use
+## 4D. How to Use
 
 Open http://localhost:5173.
 

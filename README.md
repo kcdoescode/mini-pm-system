@@ -39,7 +39,7 @@ Node.js 18+
 
 PostgreSQL
 
-1. Database Setup
+## 1. Database Setup
 
 Ensure PostgreSQL is running and you have a database/user ready.
 
@@ -47,7 +47,7 @@ Default settings used: User: postgres, Password: admin123.
 
 (You can change these in backend/config/settings.py)
 
-2. Backend Setup
+## 2. Backend Setup
 
 Open a terminal in the root folder:
 
@@ -73,7 +73,7 @@ python manage.py migrate
 python manage.py runserver 0.0.0.0:8000
 
 
-3. Frontend Setup
+## 3. Frontend Setup
 
 Open a new terminal:
 
@@ -87,7 +87,7 @@ npm install
 npm run dev
 
 
-4. How to Use
+## 4. How to Use
 
 Open http://localhost:5173.
 
@@ -111,15 +111,15 @@ python manage.py test
 
 Architecture Decisions
 
-GraphQL over REST: * Chose GraphQL to prevent over-fetching. The Dashboard needs simple data (Name/Status), while the Board needs complex nested data (Tasks -> Comments). GraphQL handles both efficiently with one endpoint.
+GraphQL over REST: Chose GraphQL to prevent over-fetching. The Dashboard needs simple data (Name/Status), while the Board needs complex nested data (Tasks -> Comments). GraphQL handles both efficiently with one endpoint.
 
-Header-Based Multi-tenancy: * Instead of putting the organization ID in every URL (e.g., /acme/projects), I used a global Header (X-Org-Slug). This keeps the Frontend URLs clean and allows Apollo Client to handle security globally in apollo.ts.
+Header-Based Multi-tenancy: Instead of putting the organization ID in every URL (e.g., /acme/projects), I used a global Header (X-Org-Slug). This keeps the Frontend URLs clean and allows Apollo Client to handle security globally in apollo.ts.
 
 Trade-offs
 
-Authentication: * To focus on the unique business logic (Project Management), I implemented a "Token/Slug" based login instead of a full JWT/Password system. In a production app, this would be replaced with OAuth or Django Auth.
+Authentication: To focus on the unique business logic (Project Management), I implemented a "Token/Slug" based login instead of a full JWT/Password system. In a production app, this would be replaced with OAuth or Django Auth.
 
-Optimistic UI: * Implemented for "Moving Tasks" to make the app feel native. Trade-off: Requires careful cache management in Apollo to ensure the UI doesn't drift from the server state on errors.
+Optimistic UI: Implemented for "Moving Tasks" to make the app feel native. Trade-off: Requires careful cache management in Apollo to ensure the UI doesn't drift from the server state on errors.
 
 Future Improvements
 
